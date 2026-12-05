@@ -696,21 +696,20 @@ require_once __DIR__ . '/includes/header.php';
                 <canvas class="photo-stage" width="640" height="640" data-editor-canvas
                         tabindex="0"
                         aria-label="Photo crop area. Drag or use arrow keys to move, plus and minus to zoom."></canvas>
-                <p class="photo-stage-hint">Drag to move &middot; Scroll or pinch to zoom</p>
+                <p class="photo-stage-hint">Drag to move &middot; Scroll or pinch to zoom &middot; Zoom out to fit the whole picture</p>
             </div>
 
             <div class="photo-controls">
 
                 <div class="photo-preview-row">
-                    <canvas class="photo-preview" width="160" height="160" data-editor-preview></canvas>
-                    <canvas class="photo-preview small" width="80" height="80" data-editor-preview-small></canvas>
+                    <canvas class="photo-preview" width="200" height="200" data-editor-preview></canvas>
                     <span class="photo-preview-label">Preview</span>
                 </div>
 
                 <label class="control-label" for="photo-zoom">Zoom</label>
                 <div class="slider-row">
                     <button type="button" class="icon-btn" data-editor-zoom-out aria-label="Zoom out"><?= icon('zoom-out') ?></button>
-                    <input type="range" id="photo-zoom" min="1" max="4" step="0.01" value="1" data-editor-zoom>
+                    <input type="range" id="photo-zoom" min="0.2" max="4" step="0.01" value="1" data-editor-zoom>
                     <button type="button" class="icon-btn" data-editor-zoom-in aria-label="Zoom in"><?= icon('zoom-in') ?></button>
                 </div>
 
@@ -763,6 +762,6 @@ require_once __DIR__ . '/includes/header.php';
     <img src="" alt="Profile photo (full size)" data-viewer-img>
 </div>
 
-<script src="assets/js/photo-editor.js?v=1" defer></script>
+<script src="assets/js/photo-editor.js?v=3" defer></script>
 
 <?php require_once __DIR__ . '/includes/footer.php'; ?>
