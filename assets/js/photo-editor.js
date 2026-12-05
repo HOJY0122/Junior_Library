@@ -27,7 +27,7 @@
     const OUTPUT_QUALITY = 0.9;               // JPEG quality
     const MAX_INPUT_BYTES = 15 * 1024 * 1024; // biggest file we accept (15MB)
     const MAX_WORKING_SIZE = 2048;            // big photos are scaled down first
-    const MIN_ZOOM = 1;
+    const MIN_ZOOM = 0.2;                     // below 1 = picture smaller than the circle
     const MAX_ZOOM = 4;
 
     /* ---------- Elements ---------- */
@@ -46,7 +46,6 @@
     const stage        = $("[data-editor-canvas]");
     const stageCtx     = stage.getContext("2d");
     const preview      = $("[data-editor-preview]");
-    const previewSmall = $("[data-editor-preview-small]");
     const zoomSlider   = $("[data-editor-zoom]");
     const angleSlider  = $("[data-editor-straighten]");
     const angleLabel   = $("[data-editor-angle-label]");
@@ -91,9 +90,13 @@
         return base * state.zoom;
     }
 
-    // Keep the circle completely covered by the photo (no empty corners).
+    // Limit how far the photo can be moved.
+    // - Photo bigger than the circle: the circle stays fully covered
+    //   (no empty corners).
+    // - Photo smaller than the circle (zoomed out): the photo stays
+    //   inside the circle; the empty space becomes white.
     // Worked out in the photo's own (rotated) direction, where the limits
-    // are simple: half the photo size minus the circle radius.
+    // are simple: |half the photo size - circle radius|.
     function clampPosition() {
         const a = angleRadians();
         const cos = Math.cos(a);
@@ -104,11 +107,34 @@
         let u = state.x * cos + state.y * sin;
         let v = -state.x * sin + state.y * cos;
 
-        const limitU = Math.max(0, (image.width * s) / 2 - RADIUS);
-        const limitV = Math.max(0, (image.height * s) / 2 - RADIUS);
+        const halfW = (image.width * s) / 2;
+        const halfH = (image.height * s) / 2;
 
-        u = Math.max(-limitU, Math.min(limitU, u));
-        v = Math.max(-limitV, Math.min(limitV, v));
+        if (Math.hypot(halfW, halfH) <= RADIUS) {
+
+            // Whole picture fits inside the circle: keep all 4 corners inside.
+            const fits = (t) => Math.hypot(Math.abs(u * t) + halfW, Math.abs(v * t) + halfH) <= RADIUS;
+
+            if (!fits(1)) {
+                // Pull the picture back toward the centre just enough
+                let low = 0;
+                let high = 1;
+                for (let i = 0; i < 20; i++) {
+                    const mid = (low + high) / 2;
+                    fits(mid) ? (low = mid) : (high = mid);
+                }
+                u *= low;
+                v *= low;
+            }
+
+        } else {
+
+            const limitU = Math.abs(halfW - RADIUS);
+            const limitV = Math.abs(halfH - RADIUS);
+
+            u = Math.max(-limitU, Math.min(limitU, u));
+            v = Math.max(-limitV, Math.min(limitV, v));
+        }
 
         // Back to screen direction
         state.x = u * cos - v * sin;
@@ -142,6 +168,13 @@
         // Stage: photo + dark mask outside the circle
         stageCtx.fillStyle = "#1b2433";
         stageCtx.fillRect(0, 0, STAGE, STAGE);
+
+        // Inside the circle the background is white, like the saved photo
+        stageCtx.beginPath();
+        stageCtx.arc(CENTER, CENTER, RADIUS, 0, Math.PI * 2);
+        stageCtx.fillStyle = "#ffffff";
+        stageCtx.fill();
+
         drawPhoto(stageCtx, STAGE, 1);
 
         stageCtx.save();
@@ -173,16 +206,15 @@
         }
         stageCtx.restore();
 
-        // Previews (shown as circles by CSS)
-        [preview, previewSmall].forEach(function (canvas) {
-            const ctx = canvas.getContext("2d");
-            ctx.fillStyle = "#ffffff";
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-            drawPhoto(ctx, canvas.width, canvas.width / (RADIUS * 2));
-        });
+        // Preview (shown as a circle by CSS)
+        const previewCtx = preview.getContext("2d");
+        previewCtx.fillStyle = "#ffffff";
+        previewCtx.fillRect(0, 0, preview.width, preview.height);
+        drawPhoto(previewCtx, preview.width, preview.width / (RADIUS * 2));
 
         // Controls
         zoomSlider.value = state.zoom;
+        zoomSlider.setAttribute("aria-valuetext", Math.round(state.zoom * 100) + "%");
         angleSlider.value = state.straighten;
         angleLabel.textContent = state.straighten + "°";
         flipHButton.setAttribute("aria-pressed", state.flipX === -1 ? "true" : "false");
