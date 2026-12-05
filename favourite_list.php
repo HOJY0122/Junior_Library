@@ -161,7 +161,7 @@ require_once 'includes/header.php';
                                 <form
                                     method="POST"
                                     action="favourite_list.php"
-                                    onsubmit="return confirm('Are you sure you want to remove this book from your favourite list?');"
+                                    data-confirm="Are you sure you want to remove this book from your favourite list?" data-confirm-title="Remove Favourite" data-confirm-ok="Remove" data-confirm-danger
                                 >
 
                                     <?= csrfField() ?>

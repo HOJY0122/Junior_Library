@@ -501,7 +501,7 @@ require_once 'includes/header.php';
                                 <form
                                     method="POST"
                                     action="facility_management.php"
-                                    onsubmit="return confirm('Are you sure you want to delete this facility?');"
+                                    data-confirm="Are you sure you want to delete this facility?" data-confirm-title="Delete Facility" data-confirm-ok="Delete" data-confirm-danger
                                 >
 
                                     <?= csrfField() ?>

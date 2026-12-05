@@ -27,11 +27,56 @@ foreach (preg_split('/\s+/', trim($userName)) as $part) {
 }
 
 /**
- * Print class="active" for the current page's menu link.
+ * Print class="active" when the current page is one of $pages.
+ * e.g. receipt.php also highlights "Payment History".
  */
-$navActive = function (string $page) use ($currentPage): string {
-    return $currentPage === $page ? ' class="active" aria-current="page"' : '';
+$navActive = function (string ...$pages) use ($currentPage): string {
+    return in_array($currentPage, $pages, true)
+        ? ' class="active" aria-current="page"'
+        : '';
 };
+
+/*
+|--------------------------------------------------------------------------
+| Sidebar menu
+|--------------------------------------------------------------------------
+| [link, label, icon, extra pages that should also highlight this link]
+| Same pages as the Dashboard cards. The Admin group is only shown to Admins
+| (each admin page also checks the role itself).
+*/
+$menuGroups = [
+    'Main' => [
+        ['dashboard.php', 'Dashboard', 'dashboard', []],
+    ],
+    'Library' => [
+        ['books.php', 'Browse Books', 'books', []],
+        ['loan_book.php', 'Loan Book', 'loan', []],
+        ['return_book.php', 'Return Book', 'return', []],
+        ['favourite_list.php', 'My Favourites', 'heart', []],
+        ['payment_history.php', 'Payment History', 'receipt', ['receipt.php']],
+    ],
+    'Facilities' => [
+        ['facility_booking.php', 'Facility Booking', 'calendar', []],
+        ['facility_report.php', 'Report an Issue', 'alert', []],
+    ],
+];
+
+if ($userRole === 'Admin') {
+    $menuGroups['Administration'] = [
+        ['user_management.php', 'Users', 'users', []],
+        ['admin_management.php', 'Admins & Roles', 'shield', []],
+        ['book_management.php', 'Manage Books', 'book', ['edit_book.php']],
+        ['admin_return_review.php', 'Return Review', 'clipboard', []],
+        ['facility_management.php', 'Manage Facilities', 'building', []],
+        ['admin_facility_booking.php', 'Facility Bookings', 'calendar', []],
+        ['admin_facility_issues.php', 'Facility Issues', 'tool', []],
+    ];
+}
+
+$menuGroups['Account'] = [
+    ['profile.php', 'My Profile', 'user', []],
+    ['change_password.php', 'Change Password', 'key', []],
+];
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -51,19 +96,29 @@ $navActive = function (string $page) use ($currentPage): string {
     <link rel="manifest" href="manifest.webmanifest">
     <meta name="theme-color" content="#1b2d45">
 
-    <link rel="stylesheet" href="assets/css/style.css?v=3">
+    <link rel="stylesheet" href="assets/css/style.css?v=4">
 
-    <script src="assets/js/script.js?v=2" defer></script>
+    <script src="assets/js/script.js?v=3" defer></script>
 
 </head>
 
-<body>
+<body class="<?= $loggedIn ? 'has-sidebar' : 'no-sidebar' ?>">
 
 <a class="skip-link" href="#main-content">Skip to content</a>
 
 <header class="main-header">
 
     <div class="header-container">
+
+        <?php if ($loggedIn): ?>
+            <button type="button"
+                    class="nav-toggle"
+                    aria-label="Open menu"
+                    aria-expanded="false"
+                    aria-controls="sidebar">
+                <?= icon('menu') ?>
+            </button>
+        <?php endif; ?>
 
         <a class="logo" href="<?= $loggedIn ? 'dashboard.php' : 'login.php' ?>">
             <img src="assets/img/logo.svg" alt="" width="38" height="38">
@@ -73,42 +128,24 @@ $navActive = function (string $page) use ($currentPage): string {
             </span>
         </a>
 
-        <button type="button"
-                class="nav-toggle"
-                aria-label="Open menu"
-                aria-expanded="false"
-                aria-controls="main-nav">
-            <?= icon('menu') ?>
-        </button>
-
-        <nav class="main-nav" id="main-nav">
+        <nav class="main-nav" id="main-nav" aria-label="Account">
 
             <?php if ($loggedIn): ?>
 
-                <a href="dashboard.php"<?= $navActive('dashboard.php') ?>>
-                    <?= icon('dashboard') ?> Dashboard
-                </a>
-
-                <a href="profile.php"<?= $navActive('profile.php') ?>>
-                    <?= icon('user') ?> My Profile
-                </a>
-
-                <a href="change_password.php"<?= $navActive('change_password.php') ?>>
-                    <?= icon('key') ?> Change Password
-                </a>
-
-                <span class="user-chip" title="<?= e($userName) ?>">
+                <a href="profile.php" class="user-chip" title="My Profile">
                     <span class="avatar"><?= e($initials !== '' ? $initials : '?') ?></span>
                     <span class="user-chip-text">
                         <strong><?= e($userName) ?></strong>
                         <small><?= e($userRole) ?></small>
                     </span>
-                </span>
+                </a>
 
                 <a href="logout.php"
                    class="logout-link"
-                   onclick="return confirmLogout();">
-                    <?= icon('logout') ?> Logout
+                   data-confirm="Are you sure you want to logout?"
+                   data-confirm-title="Logout"
+                   data-confirm-ok="Logout">
+                    <?= icon('logout') ?> <span class="logout-text">Logout</span>
                 </a>
 
             <?php else: ?>
@@ -128,5 +165,34 @@ $navActive = function (string $page) use ($currentPage): string {
     </div>
 
 </header>
+
+<div class="app-layout">
+
+<?php if ($loggedIn): ?>
+
+    <aside class="sidebar" id="sidebar" aria-label="Main menu">
+
+        <?php foreach ($menuGroups as $groupName => $links): ?>
+
+            <div class="sidebar-group">
+
+                <span class="sidebar-title"><?= e($groupName) ?></span>
+
+                <?php foreach ($links as [$href, $label, $iconName, $alsoActive]): ?>
+                    <a href="<?= e($href) ?>"<?= $navActive($href, ...$alsoActive) ?>>
+                        <?= icon($iconName) ?>
+                        <span><?= e($label) ?></span>
+                    </a>
+                <?php endforeach; ?>
+
+            </div>
+
+        <?php endforeach; ?>
+
+    </aside>
+
+    <div class="sidebar-backdrop" hidden></div>
+
+<?php endif; ?>
 
 <main class="main-content" id="main-content">

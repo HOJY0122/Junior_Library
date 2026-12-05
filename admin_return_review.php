@@ -596,7 +596,7 @@ require_once 'includes/header.php';
                                 <form
                                     method="POST"
                                     action="admin_return_review.php"
-                                    onsubmit="return confirm('Confirm this return review?');"
+                                    data-confirm="Confirm this return review?" data-confirm-title="Confirm Review" data-confirm-ok="Confirm"
                                 >
 
                                     <?= csrfField() ?>
