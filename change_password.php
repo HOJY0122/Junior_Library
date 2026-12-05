@@ -1,4 +1,3 @@
-
 <?php
 require_once 'config/database.php';
 require_once 'includes/functions.php';
@@ -101,6 +100,8 @@ require_once 'includes/header.php';
 <section class="content-section">
 
     <form method="POST" action="change_password.php">
+
+        <?= csrfField() ?>
 
         <div class="form-group">
             <label for="current_password">

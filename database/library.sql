@@ -85,7 +85,7 @@ CREATE TABLE IF NOT EXISTS Book (
 
 CREATE TABLE IF NOT EXISTS Loan (
 
-    loan_id VARCHAR(5) NOT NULL,
+    loan_id VARCHAR(10) NOT NULL,
     book_id VARCHAR(5) NOT NULL,
     user_id INT(7) NOT NULL,
 
@@ -111,7 +111,7 @@ CREATE TABLE IF NOT EXISTS Loan (
 
 CREATE TABLE IF NOT EXISTS Favourite_List (
 
-    favourite_id VARCHAR(5) NOT NULL,
+    favourite_id VARCHAR(10) NOT NULL,
     user_id INT(7) NOT NULL,
     book_id VARCHAR(5) NOT NULL,
 
@@ -136,8 +136,8 @@ CREATE TABLE IF NOT EXISTS Favourite_List (
 
 CREATE TABLE IF NOT EXISTS `Return` (
 
-    return_id VARCHAR(5) NOT NULL,
-    loan_id VARCHAR(5) NOT NULL,
+    return_id VARCHAR(10) NOT NULL,
+    loan_id VARCHAR(10) NOT NULL,
 
     return_date DATE NOT NULL,
 
@@ -160,8 +160,8 @@ CREATE TABLE IF NOT EXISTS `Return` (
 
 CREATE TABLE IF NOT EXISTS Penalty (
 
-    penalty_id VARCHAR(5) NOT NULL,
-    return_id VARCHAR(5) NOT NULL,
+    penalty_id VARCHAR(10) NOT NULL,
+    return_id VARCHAR(10) NOT NULL,
 
     overdue_days INT NOT NULL DEFAULT 0,
 

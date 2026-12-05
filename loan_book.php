@@ -1,8 +1,8 @@
-
 <?php
 
 require_once 'config/database.php';
 require_once 'includes/functions.php';
+require_once 'includes/id_generator.php';
 
 requireLogin();
 
@@ -102,8 +102,8 @@ if (
             );
         }
 
-        // Set loan duration based on role.
-        $loanDays = ($user['role'] === 'Student') ? 5 : 7;
+        // Loan duration per role comes from config/app.php
+        $loanDays = loanDaysForRole($user['role']);
 
         $loanDate = date('Y-m-d');
 
@@ -112,20 +112,8 @@ if (
             strtotime("+$loanDays days")
         );
 
-        // Generate unique Loan ID.
-        do {
-
-            $loan_id = 'L' . random_int(1000, 9999);
-
-            $idStmt = $pdo->prepare("
-                SELECT loan_id
-                FROM Loan
-                WHERE loan_id = ?
-            ");
-
-            $idStmt->execute([$loan_id]);
-
-        } while ($idStmt->fetch());
+        // Generate the next Loan ID (includes/id_generator.php).
+        $loan_id = generateLoanId($pdo);
 
         // Create loan record.
         $insertStmt = $pdo->prepare("
@@ -391,6 +379,8 @@ require_once 'includes/header.php';
 
             <form method="POST" action="loan_book.php">
 
+                <?= csrfField() ?>
+
                 <div class="form-group">
 
                     <label>Select Available Book</label>
@@ -450,7 +440,7 @@ require_once 'includes/header.php';
             Your loan duration:
 
             <strong>
-                <?= $user['role'] === 'Student' ? '5 days' : '7 days' ?>
+                <?= e(loanDaysForRole($user['role'])) ?> days
             </strong>
         </p>
 

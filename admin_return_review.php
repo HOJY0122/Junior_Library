@@ -1,9 +1,9 @@
-
 <?php
 
 require_once 'config/database.php';
 require_once 'includes/auth.php';
 require_once 'includes/functions.php';
+require_once 'includes/id_generator.php';
 
 requireLogin();
 
@@ -15,7 +15,8 @@ if ($_SESSION['role'] !== 'Admin') {
 
 $pageTitle = 'Return Book Review';
 
-$penaltyPerDay = 1.00;
+// Penalty rate comes from config/app.php
+$penaltyPerDay = (float) appConfig('penalty_per_day', 1.00);
 
 
 /*
@@ -24,24 +25,7 @@ $penaltyPerDay = 1.00;
 |--------------------------------------------------------------------------
 */
 
-function generateReturnReviewPenaltyId($pdo)
-{
-    do {
-
-        $id = 'P' . random_int(1000, 9999);
-
-        $stmt = $pdo->prepare("
-            SELECT COUNT(*)
-            FROM Penalty
-            WHERE penalty_id = ?
-        ");
-
-        $stmt->execute([$id]);
-
-    } while ($stmt->fetchColumn() > 0);
-
-    return $id;
-}
+// generatePenaltyId() is in includes/id_generator.php
 
 
 /*
@@ -259,7 +243,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         if ($penaltyAmount > 0) {
 
-            $penaltyId = generateReturnReviewPenaltyId($pdo);
+            $penaltyId = generatePenaltyId($pdo);
 
             $stmt = $pdo->prepare("
                 INSERT INTO Penalty
@@ -615,6 +599,8 @@ require_once 'includes/header.php';
                                     onsubmit="return confirm('Confirm this return review?');"
                                 >
 
+                                    <?= csrfField() ?>
+
                                     <input
                                         type="hidden"
                                         name="return_id"
@@ -710,7 +696,7 @@ require_once 'includes/header.php';
 
             <tr>
                 <td>Overdue</td>
-                <td>RM1.00 × Overdue Days</td>
+                <td><?= e(formatCurrency($penaltyPerDay)) ?> × Overdue Days</td>
             </tr>
 
             <tr>

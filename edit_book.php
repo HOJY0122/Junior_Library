@@ -1,4 +1,3 @@
-
 <?php
 
 require_once 'config/database.php';
@@ -419,6 +418,8 @@ require_once 'includes/header.php';
     <div class="dashboard-card">
 
         <form method="POST" action="">
+
+            <?= csrfField() ?>
 
             <div class="form-group">
 

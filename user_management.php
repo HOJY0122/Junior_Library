@@ -1,4 +1,3 @@
-
 <?php
 require_once 'config/database.php';
 require_once 'includes/functions.php';
@@ -505,6 +504,8 @@ require_once 'includes/header.php';
                                     <form method="POST"
                                           action="user_management.php">
 
+                                        <?= csrfField() ?>
+
                                         <input
                                             type="hidden"
                                             name="user_id"
@@ -570,6 +571,8 @@ require_once 'includes/header.php';
                                     <form method="POST"
                                           action="user_management.php"
                                           onsubmit="return confirm('Are you sure you want to delete this user? This action cannot be undone.');">
+
+                                        <?= csrfField() ?>
 
                                         <input
                                             type="hidden"

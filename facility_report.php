@@ -160,6 +160,8 @@ require_once 'includes/header.php';
 
             <form method="POST" action="facility_report.php">
 
+                <?= csrfField() ?>
+
                 <div class="form-group">
 
                     <label for="facility_id">

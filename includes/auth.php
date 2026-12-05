@@ -1,10 +1,12 @@
-
 <?php
 
 // Start session safely
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
+
+// Check CSRF token on every form submission (see includes/csrf.php)
+require_once __DIR__ . '/csrf.php';
 
 /**
  * Check whether user is logged in.

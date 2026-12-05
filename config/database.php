@@ -1,4 +1,3 @@
-
 <?php
 
 // Database connection settings

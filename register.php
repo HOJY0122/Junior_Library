@@ -1,4 +1,3 @@
-
 <?php
 
 require_once 'config/database.php';
@@ -307,6 +306,8 @@ require_once 'includes/header.php';
         <?php showMessage(); ?>
 
         <form method="POST" action="register.php">
+
+            <?= csrfField() ?>
 
             <div class="form-group">
 
