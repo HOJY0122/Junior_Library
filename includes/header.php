@@ -26,6 +26,21 @@ foreach (preg_split('/\s+/', trim($userName)) as $part) {
     }
 }
 
+// Profile photo for the header avatar (if the user uploaded one).
+$headerPhoto = null;
+if ($loggedIn && isset($pdo)) {
+    try {
+        $photoStmt = $pdo->prepare("SELECT profile_picture FROM `User` WHERE user_id = ?");
+        $photoStmt->execute([$_SESSION['user_id']]);
+        $photoPath = $photoStmt->fetchColumn();
+        if ($photoPath && is_file(__DIR__ . '/../' . $photoPath)) {
+            $headerPhoto = $photoPath;
+        }
+    } catch (Throwable $e) {
+        $headerPhoto = null;
+    }
+}
+
 /**
  * Print class="active" when the current page is one of $pages.
  * e.g. receipt.php also highlights "Payment History".
@@ -96,7 +111,7 @@ $menuGroups['Account'] = [
     <link rel="manifest" href="manifest.webmanifest">
     <meta name="theme-color" content="#1b2d45">
 
-    <link rel="stylesheet" href="assets/css/style.css?v=4">
+    <link rel="stylesheet" href="assets/css/style.css?v=5">
 
     <script src="assets/js/script.js?v=3" defer></script>
 
@@ -133,7 +148,7 @@ $menuGroups['Account'] = [
             <?php if ($loggedIn): ?>
 
                 <a href="profile.php" class="user-chip" title="My Profile">
-                    <span class="avatar"><?= e($initials !== '' ? $initials : '?') ?></span>
+                    <span class="avatar" data-header-avatar data-initials="<?= e($initials !== '' ? $initials : '?') ?>"><?php if ($headerPhoto): ?><img src="<?= e($headerPhoto) ?>" alt=""><?php else: ?><?= e($initials !== '' ? $initials : '?') ?><?php endif; ?></span>
                     <span class="user-chip-text">
                         <strong><?= e($userName) ?></strong>
                         <small><?= e($userRole) ?></small>
