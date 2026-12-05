@@ -1,4 +1,3 @@
-
 <?php
 
 require_once __DIR__ . '/config/database.php';
@@ -12,6 +11,16 @@ $pageTitle = 'Admin Management';
 $adminId = currentUserId();
 $errorMessage = '';
 $successMessage = '';
+
+// Show messages saved by setError() / setSuccess() (e.g. expired form).
+if (!empty($_SESSION['error'])) {
+    $errorMessage = $_SESSION['error'];
+    unset($_SESSION['error']);
+}
+if (!empty($_SESSION['success'])) {
+    $successMessage = $_SESSION['success'];
+    unset($_SESSION['success']);
+}
 
 /*
 |--------------------------------------------------------------------------
@@ -555,6 +564,8 @@ include __DIR__ . '/includes/header.php';
                                         action="admin_management.php"
                                     >
 
+                                        <?= csrfField() ?>
+
                                         <input
                                             type="hidden"
                                             name="action"
@@ -617,6 +628,8 @@ include __DIR__ . '/includes/header.php';
                                         method="POST"
                                         action="admin_management.php"
                                     >
+
+                                        <?= csrfField() ?>
 
                                         <input
                                             type="hidden"
@@ -693,6 +706,8 @@ include __DIR__ . '/includes/header.php';
                                         action="admin_management.php"
                                         onsubmit="return confirm('Are you sure you want to delete this user?');"
                                     >
+
+                                        <?= csrfField() ?>
 
                                         <input
                                             type="hidden"

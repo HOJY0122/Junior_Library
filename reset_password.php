@@ -1,4 +1,3 @@
-
 <?php
 require_once __DIR__ . '/config/database.php';
 require_once __DIR__ . '/includes/functions.php';
@@ -129,6 +128,8 @@ require_once __DIR__ . '/includes/header.php';
     <h2>Create New Password</h2>
 
     <form method="POST" action="reset_password.php">
+
+        <?= csrfField() ?>
 
         <input
             type="hidden"

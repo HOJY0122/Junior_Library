@@ -363,6 +363,8 @@ require_once 'includes/header.php';
                                         onsubmit="return confirm('Are you sure you want to cancel this booking?');"
                                     >
 
+                                        <?= csrfField() ?>
+
                                         <input
                                             type="hidden"
                                             name="action"

@@ -1,4 +1,3 @@
-
 <?php
 
 require_once __DIR__ . '/config/database.php';
@@ -9,6 +8,16 @@ redirectIfLoggedIn();
 
 $errorMessage = '';
 $successMessage = '';
+
+// Show messages saved by setError() / setSuccess() (e.g. expired form).
+if (!empty($_SESSION['error'])) {
+    $errorMessage = $_SESSION['error'];
+    unset($_SESSION['error']);
+}
+if (!empty($_SESSION['success'])) {
+    $successMessage = $_SESSION['success'];
+    unset($_SESSION['success']);
+}
 
 // Display success message.
 if (!empty($_SESSION['success_message'])) {
@@ -217,6 +226,8 @@ include __DIR__ . '/includes/header.php';
         <?php endif; ?>
 
         <form method="POST" action="login.php">
+
+            <?= csrfField() ?>
 
             <div class="form-group">
 

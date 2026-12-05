@@ -193,6 +193,8 @@ require_once 'includes/header.php';
                                     <form method="POST"
                                           action="stripe_checkout.php">
 
+                                        <?= csrfField() ?>
+
                                         <input type="hidden"
                                                name="penalty_id"
                                                value="<?= e($penalty['penalty_id']) ?>">

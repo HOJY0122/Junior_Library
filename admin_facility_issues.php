@@ -1,9 +1,9 @@
-
 <?php
 
 require_once 'config/database.php';
 require_once 'includes/auth.php';
 require_once 'includes/functions.php';
+require_once 'includes/id_generator.php';
 
 requireLogin();
 
@@ -125,25 +125,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 throw new Exception('This issue has already received an Admin reply.');
             }
 
-            // Generate unique reply ID.
-            do {
-
-                $replyId = 'RF' . str_pad(
-                    (string) random_int(0, 99999),
-                    5,
-                    '0',
-                    STR_PAD_LEFT
-                );
-
-                $checkStmt = $pdo->prepare("
-                    SELECT reply_id
-                    FROM reply_facility_issue
-                    WHERE reply_id = ?
-                ");
-
-                $checkStmt->execute([$replyId]);
-
-            } while ($checkStmt->fetch());
+            // Generate the next Reply ID (includes/id_generator.php).
+            $replyId = generateReplyId($pdo);
 
             // Insert Admin reply.
             $stmt = $pdo->prepare("
@@ -360,6 +343,8 @@ require_once 'includes/header.php';
                                 <form method="POST"
                                       action="admin_facility_issues.php">
 
+                                    <?= csrfField() ?>
+
                                     <input
                                         type="hidden"
                                         name="action"
@@ -410,6 +395,8 @@ require_once 'includes/header.php';
 
                                     <form method="POST"
                                           action="admin_facility_issues.php">
+
+                                        <?= csrfField() ?>
 
                                         <input
                                             type="hidden"

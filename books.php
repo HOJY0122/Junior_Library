@@ -1,8 +1,8 @@
-
 <?php
 
 require_once 'config/database.php';
 require_once 'includes/functions.php';
+require_once 'includes/id_generator.php';
 
 requireLogin();
 
@@ -55,22 +55,8 @@ if (
 
         } else {
 
-            // Generate a unique 5-character favourite ID
-            do {
-
-                $favourite_id = 'F' . random_int(1000, 9999);
-
-                $idCheck = $pdo->prepare("
-                    SELECT favourite_id
-                    FROM Favourite_List
-                    WHERE favourite_id = :id
-                ");
-
-                $idCheck->execute([
-                    ':id' => $favourite_id
-                ]);
-
-            } while ($idCheck->fetch());
+            // Generate the next Favourite ID (includes/id_generator.php).
+            $favourite_id = generateFavouriteId($pdo);
 
             $insertFavourite = $pdo->prepare("
                 INSERT INTO Favourite_List
@@ -265,6 +251,8 @@ require_once 'includes/header.php';
                             <td>
 
                                 <form method="POST" action="books.php">
+
+                                    <?= csrfField() ?>
 
                                     <input
                                         type="hidden"

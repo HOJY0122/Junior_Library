@@ -1,4 +1,3 @@
-
 <?php
 
 require_once 'config/database.php';
@@ -495,6 +494,8 @@ require_once 'includes/header.php';
 
         <form method="POST" action="book_management.php">
 
+            <?= csrfField() ?>
+
             <div class="form-group">
 
                 <label for="book_id">Book ID</label>
@@ -768,6 +769,8 @@ require_once 'includes/header.php';
                                     style="display:inline;"
                                     onsubmit="return confirmDelete();"
                                 >
+
+                                    <?= csrfField() ?>
 
                                     <input
                                         type="hidden"

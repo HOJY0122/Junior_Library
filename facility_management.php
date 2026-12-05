@@ -1,4 +1,3 @@
-
 <?php
 require_once 'config/database.php';
 require_once 'includes/functions.php';
@@ -275,6 +274,8 @@ require_once 'includes/header.php';
 
     <form method="POST" action="facility_management.php">
 
+        <?= csrfField() ?>
+
         <input type="hidden" name="action" value="add">
 
         <div class="form-group">
@@ -403,6 +404,8 @@ require_once 'includes/header.php';
                                     action="facility_management.php"
                                 >
 
+                                    <?= csrfField() ?>
+
                                     <input
                                         type="hidden"
                                         name="action"
@@ -500,6 +503,8 @@ require_once 'includes/header.php';
                                     action="facility_management.php"
                                     onsubmit="return confirm('Are you sure you want to delete this facility?');"
                                 >
+
+                                    <?= csrfField() ?>
 
                                     <input
                                         type="hidden"

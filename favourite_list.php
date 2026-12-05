@@ -164,6 +164,8 @@ require_once 'includes/header.php';
                                     onsubmit="return confirm('Are you sure you want to remove this book from your favourite list?');"
                                 >
 
+                                    <?= csrfField() ?>
+
                                     <input
                                         type="hidden"
                                         name="favourite_id"

@@ -1,8 +1,8 @@
-
 <?php
 
 require_once 'config/database.php';
 require_once 'includes/functions.php';
+require_once 'includes/id_generator.php';
 
 requireLogin();
 
@@ -15,24 +15,7 @@ $pageTitle = 'Return Book';
 |--------------------------------------------------------------------------
 */
 
-function generateReturnId($pdo)
-{
-    do {
-
-        $id = 'R' . random_int(1000, 9999);
-
-        $stmt = $pdo->prepare("
-            SELECT COUNT(*)
-            FROM `Return`
-            WHERE return_id = ?
-        ");
-
-        $stmt->execute([$id]);
-
-    } while ($stmt->fetchColumn() > 0);
-
-    return $id;
-}
+// generateReturnId() is in includes/id_generator.php
 
 
 /*
@@ -356,6 +339,8 @@ require_once 'includes/header.php';
                                     action="return_book.php"
                                     onsubmit="return confirm('Submit this book return request for Admin review?');"
                                 >
+
+                                    <?= csrfField() ?>
 
                                     <input
                                         type="hidden"
