@@ -561,7 +561,7 @@ require_once 'includes/header.php';
                                             type="submit"
                                             name="update_user"
                                             class="btn btn-primary"
-                                            onclick="return confirm('Save these user changes?');"
+                                            data-confirm="Save these user changes?" data-confirm-title="Save Changes" data-confirm-ok="Save"
                                         >
                                             Update
                                         </button>
@@ -570,7 +570,7 @@ require_once 'includes/header.php';
 
                                     <form method="POST"
                                           action="user_management.php"
-                                          onsubmit="return confirm('Are you sure you want to delete this user? This action cannot be undone.');">
+                                          data-confirm="Are you sure you want to delete this user? This action cannot be undone." data-confirm-title="Delete User" data-confirm-ok="Delete" data-confirm-danger>
 
                                         <?= csrfField() ?>
 

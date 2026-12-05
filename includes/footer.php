@@ -1,6 +1,8 @@
 
 </main>
 
+</div><!-- /.app-layout -->
+
 <footer class="main-footer">
     <div class="footer-container">
         <span class="footer-brand">

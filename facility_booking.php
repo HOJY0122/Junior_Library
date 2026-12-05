@@ -480,7 +480,7 @@ require_once 'includes/header.php';
                                     <form
                                         method="POST"
                                         action="facility_booking.php"
-                                        onsubmit="return confirm('Are you sure you want to cancel this booking?');"
+                                        data-confirm="Are you sure you want to cancel this booking?" data-confirm-title="Cancel Booking" data-confirm-ok="Yes, Cancel" data-confirm-danger
                                     >
 
                                         <?= csrfField() ?>

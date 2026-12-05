@@ -337,7 +337,7 @@ require_once 'includes/header.php';
                                 <form
                                     method="POST"
                                     action="return_book.php"
-                                    onsubmit="return confirm('Submit this book return request for Admin review?');"
+                                    data-confirm="Submit this book return request for Admin review?" data-confirm-title="Return Book" data-confirm-ok="Submit Return"
                                 >
 
                                     <?= csrfField() ?>

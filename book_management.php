@@ -767,7 +767,7 @@ require_once 'includes/header.php';
                                     method="POST"
                                     action="book_management.php"
                                     style="display:inline;"
-                                    onsubmit="return confirmDelete();"
+                                    data-confirm="Are you sure you want to delete this book? This cannot be undone." data-confirm-title="Delete Book" data-confirm-ok="Delete" data-confirm-danger
                                 >
 
                                     <?= csrfField() ?>

@@ -1099,6 +1099,244 @@ table td:last-child:not(:has(select, textarea, label)) {
 
 
 /* =========================================================
+   15b. SIDEBAR LAYOUT
+   ========================================================= */
+
+.app-layout {
+    flex: 1;
+    display: flex;
+    width: 100%;
+}
+
+body.has-sidebar .header-container {
+    max-width: none;
+}
+
+body.has-sidebar .main-header {
+    padding: 0 20px;
+}
+
+body.has-sidebar .main-content {
+    flex: 1;
+    min-width: 0;
+    width: auto;
+    max-width: 1280px;
+    margin: 30px auto 10px;
+    padding: 0 32px;
+}
+
+.sidebar {
+    position: sticky;
+    top: 68px;
+    align-self: flex-start;
+    width: 250px;
+    height: calc(100vh - 68px);
+    flex-shrink: 0;
+    overflow-y: auto;
+    padding: 18px 12px 24px;
+    background: var(--white);
+    border-right: 1px solid var(--border);
+}
+
+.sidebar-group {
+    margin-bottom: 16px;
+}
+
+.sidebar-title {
+    display: block;
+    padding: 0 12px;
+    margin-bottom: 6px;
+    color: #94a0b2;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+
+.sidebar a {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 9px 12px;
+    margin-bottom: 2px;
+    border-radius: var(--radius-sm);
+    color: #3d4b5f;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background 0.12s ease, color 0.12s ease;
+}
+
+.sidebar a .icon {
+    color: #8794a8;
+}
+
+.sidebar a:hover {
+    background: #f1f4f9;
+    color: var(--primary);
+}
+
+.sidebar a.active {
+    background: var(--primary-light);
+    color: var(--primary);
+    font-weight: 700;
+    box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.sidebar a.active .icon {
+    color: var(--accent);
+}
+
+.sidebar-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: rgba(15, 25, 40, 0.45);
+}
+
+/* Header: user chip is now a link to My Profile */
+a.user-chip {
+    color: var(--white);
+    border-radius: var(--radius-sm);
+    padding: 5px 10px 5px 14px;
+}
+
+a.user-chip:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.header-container > .nav-toggle {
+    margin-right: 4px;
+}
+
+body.has-sidebar .header-container {
+    justify-content: flex-start;
+}
+
+body.has-sidebar .main-nav {
+    margin-left: auto;
+}
+
+
+/* =========================================================
+   15c. CONFIRM POP-UP (modal)
+   ========================================================= */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: rgba(15, 25, 40, 0.5);
+    animation: fade-in 0.15s ease;
+}
+
+.modal-overlay[hidden] {
+    display: none;
+}
+
+body.modal-open {
+    overflow: hidden;
+}
+
+.modal {
+    width: 100%;
+    max-width: 420px;
+    padding: 28px 26px 22px;
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 24px 60px rgba(10, 20, 40, 0.3);
+    text-align: center;
+    animation: pop-in 0.18s ease;
+}
+
+.modal-icon {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 52px;
+    height: 52px;
+    margin-bottom: 14px;
+    border-radius: 50%;
+    background: var(--primary-light);
+    color: var(--accent);
+    font-size: 26px;
+    font-weight: 800;
+}
+
+.modal.is-danger .modal-icon {
+    background: var(--danger-light);
+    color: var(--danger);
+}
+
+.modal h3 {
+    font-size: 19px;
+    color: var(--text);
+    margin-bottom: 8px;
+}
+
+.modal p {
+    color: var(--muted);
+    margin-bottom: 22px;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.modal-actions .btn {
+    flex: 1;
+}
+
+@keyframes fade-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+@keyframes pop-in {
+    from { opacity: 0; transform: translateY(8px) scale(0.97); }
+    to   { opacity: 1; transform: none; }
+}
+
+
+/* =========================================================
+   15d. BUSY BUTTONS (double-submit protection)
+   ========================================================= */
+
+.is-busy {
+    opacity: 0.75;
+    pointer-events: none;
+    cursor: progress;
+}
+
+.spinner {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+/* =========================================================
    16. RECEIPT
    ========================================================= */
 
@@ -1331,45 +1569,45 @@ table td:last-child:not(:has(select, textarea, label)) {
     }
 }
 
+/* Tablet & phone: sidebar becomes a slide-in menu */
 @media (max-width: 900px) {
     .nav-toggle {
         display: inline-flex;
     }
 
-    .header-container {
-        flex-wrap: wrap;
-        gap: 0;
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        z-index: 70;
+        height: auto;
+        width: 270px;
+        padding-top: 22px;
+        transform: translateX(-100%);
+        transition: transform 0.22s ease;
+        box-shadow: none;
     }
 
-    .main-nav {
-        display: none;
-        flex-direction: column;
-        align-items: stretch;
+    body.sidebar-open .sidebar {
+        transform: translateX(0);
+        box-shadow: var(--shadow-lg);
+    }
+
+    body.sidebar-open {
+        overflow: hidden;
+    }
+
+    body.has-sidebar .main-content {
         width: 100%;
-        gap: 4px;
-        padding: 8px 0 16px;
-        border-top: 1px solid rgba(255, 255, 255, 0.12);
+        padding: 0 16px;
+        margin-top: 22px;
     }
+}
 
-    .main-nav.open {
-        display: flex;
-    }
-
-    .main-nav > a {
-        padding: 11px 12px;
-    }
-
-    .user-chip {
-        order: -1;
-        margin: 4px 0 8px;
-        padding: 0 0 12px 12px;
-        border-left: 0;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-    }
-
-    .user-chip-text {
-        display: flex;
-        max-width: none;
+@media (max-width: 480px) {
+    .logout-text {
+        display: none;
     }
 }
 
@@ -1513,6 +1751,9 @@ table td:last-child:not(:has(select, textarea, label)) {
 
     .main-header,
     .main-footer,
+    .sidebar,
+    .sidebar-backdrop,
+    .modal-overlay,
     .skip-link,
     .alert,
     .no-print,

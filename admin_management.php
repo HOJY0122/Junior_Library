@@ -704,7 +704,7 @@ include __DIR__ . '/includes/header.php';
                                     <form
                                         method="POST"
                                         action="admin_management.php"
-                                        onsubmit="return confirm('Are you sure you want to delete this user?');"
+                                        data-confirm="Are you sure you want to delete this user?" data-confirm-title="Delete User" data-confirm-ok="Delete" data-confirm-danger
                                     >
 
                                         <?= csrfField() ?>
