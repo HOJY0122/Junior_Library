@@ -916,14 +916,100 @@ table td form:has(> .form-group select) .btn {
     width: 100%;
 }
 
+/* User Management: Role + Status side by side, Update and Delete
+   full width underneath, all lined up in one neat column */
+table td form:has(> .form-group + .form-group) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    width: 320px;
+    min-width: 0;
+    margin: 0 0 8px;
+}
+
+table td form:has(> .form-group + .form-group) .form-group select {
+    min-width: 0;
+}
+
+table td form:has(> .form-group + .form-group) .btn,
+table td form:has(> .form-group + .form-group) + form .btn {
+    grid-column: 1 / -1;
+    width: 100%;
+    margin: 0;
+}
+
+table td form:has(> .form-group + .form-group) + form {
+    display: flex;
+    width: 320px;
+    margin: 0;
+}
+
+/* Reply box inside a table (Facility Issues): textarea on top, button below */
+table td form:has(> .form-group textarea) {
+    flex-direction: column;
+    align-items: stretch;
+    width: 220px;
+}
+
+table td textarea {
+    width: 100%;
+    min-height: 74px;
+    resize: vertical;
+    font-family: inherit;
+    line-height: 1.45;
+}
+
+table td form:has(> .form-group textarea) .btn {
+    width: 100%;
+    margin: 0;
+}
+
+/* Inline edit row with many fields (Manage Facilities): 2-column grid
+   instead of one very long line */
+table td form:has(> input:not([type="hidden"]) ~ input:not([type="hidden"]) ~ input:not([type="hidden"])) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(140px, 1fr));
+    gap: 8px;
+    min-width: 290px;
+}
+
+table td form:has(> input:not([type="hidden"]) ~ input:not([type="hidden"]) ~ input:not([type="hidden"])) > * {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+}
+
+table td form:has(> input:not([type="hidden"]) ~ input:not([type="hidden"]) ~ input:not([type="hidden"])) .btn {
+    grid-column: 1 / -1;
+    justify-self: start;
+    width: auto;
+    padding-left: 22px;
+    padding-right: 22px;
+}
+
 table td select,
 table td input[type="text"],
+table td input[type="number"],
+table td input[type="date"],
+table td input[type="email"],
 table td textarea {
     padding: 7px 10px;
     border: 1px solid var(--border-strong);
     border-radius: var(--radius-sm);
     background: var(--white);
     font-size: 14px;
+}
+
+table td input[type="number"] {
+    min-width: 90px;
+}
+
+table td input:focus,
+table td select:focus,
+table td textarea:focus {
+    outline: none;
+    border-color: var(--primary, #1b2d45);
+    box-shadow: 0 0 0 3px rgba(27, 45, 69, 0.12);
 }
 
 /* Keep action buttons (Edit / Delete ...) side by side */
