@@ -111,7 +111,7 @@ $menuGroups['Account'] = [
     <link rel="manifest" href="manifest.webmanifest">
     <meta name="theme-color" content="#1b2d45">
 
-    <link rel="stylesheet" href="assets/css/style.css?v=8">
+    <link rel="stylesheet" href="assets/css/style.css?v=9">
 
     <script src="assets/js/script.js?v=3" defer></script>
 
