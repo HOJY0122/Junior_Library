@@ -1165,6 +1165,21 @@ table td:last-child:not(:has(select, textarea, label)) {
 .search-form .btn,
 .filter-form .btn {
     flex-shrink: 0;
+    height: 42px;
+    margin: 0;
+}
+
+/* Fields and buttons sit on the same line: no extra gap under the fields */
+.search-form .form-group,
+.filter-form .form-group {
+    margin: 0;
+}
+
+.search-form input,
+.search-form select,
+.filter-form input,
+.filter-form select {
+    height: 42px;
 }
 
 
