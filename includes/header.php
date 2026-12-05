@@ -51,7 +51,7 @@ $navActive = function (string $page) use ($currentPage): string {
     <link rel="manifest" href="manifest.webmanifest">
     <meta name="theme-color" content="#1b2d45">
 
-    <link rel="stylesheet" href="assets/css/style.css?v=2">
+    <link rel="stylesheet" href="assets/css/style.css?v=3">
 
     <script src="assets/js/script.js?v=2" defer></script>
 
