@@ -43,7 +43,6 @@ $stmt = $pdo->prepare("
         p.penalty_amount,
         p.penalty_status,
         p.payment_date,
-        p.stripe_session_id,
         p.stripe_payment_intent,
         r.return_id,
         r.return_date,
@@ -92,7 +91,7 @@ if ($receipt['penalty_status'] !== 'Paid') {
 $receiptNo = 'RCPT-' . $receipt['penalty_id'];
 
 $paidByCard    = !empty($receipt['stripe_payment_intent']);
-$paymentMethod = $paidByCard ? 'Card (Stripe)' : 'Counter / Manual';
+$paymentMethod = $paidByCard ? 'Card' : 'Counter / Manual';
 
 $overdueDays   = (int) $receipt['overdue_days'];
 $totalAmount   = (float) $receipt['penalty_amount'];
@@ -237,12 +236,6 @@ require_once 'includes/header.php';
 
     <footer class="receipt-foot">
         <p>Penalty ID: <?= e($receipt['penalty_id']) ?></p>
-        <?php if ($paidByCard): ?>
-            <p>
-                Stripe reference:
-                <span class="receipt-ref"><?= e($receipt['stripe_payment_intent']) ?></span>
-            </p>
-        <?php endif; ?>
         <p>Thank you. This is a computer-generated receipt and does not require a signature.</p>
     </footer>
 
