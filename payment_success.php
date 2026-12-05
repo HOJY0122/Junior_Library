@@ -76,7 +76,7 @@ try {
         // Page refreshed, or already recorded. Nothing to do.
         $pdo->commit();
         setSuccess('Penalty ' . $penaltyId . ' is already marked as Paid.');
-        redirect('payment_history.php');
+        redirect('receipt.php?id=' . urlencode($penaltyId));
     }
 
     // Amount paid on Stripe must match the penalty in our database.
@@ -109,6 +109,9 @@ try {
         . formatCurrency($session->amount_total / 100)
         . ' paid for penalty ' . $penaltyId . '.'
     );
+
+    // Show the receipt straight away (it can be reprinted from Payment History).
+    redirect('receipt.php?id=' . urlencode($penaltyId));
 
 } catch (\Stripe\Exception\ApiErrorException $e) {
     if ($pdo->inTransaction()) {
