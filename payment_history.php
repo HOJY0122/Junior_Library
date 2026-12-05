@@ -9,80 +9,14 @@ $userId = $_SESSION['user_id'];
 
 /*
 |--------------------------------------------------------------------------
-| Process Demo Payment
+| Stripe Payment Cancelled
 |--------------------------------------------------------------------------
+| Payments are handled by stripe_checkout.php and payment_success.php.
+| Stripe sends the user back here with ?payment=cancelled if they cancel.
 */
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['pay_penalty'])) {
-
-    $penaltyId = trim($_POST['penalty_id'] ?? '');
-
-    if ($penaltyId === '') {
-        setError('Invalid penalty record.');
-        redirect('payment_history.php');
-    }
-
-    try {
-        $pdo->beginTransaction();
-
-        // Check that this penalty belongs to the logged-in user.
-        $stmt = $pdo->prepare("
-            SELECT
-                p.penalty_id,
-                p.penalty_status,
-                p.penalty_amount
-            FROM Penalty p
-            INNER JOIN `Return` r
-                ON p.return_id = r.return_id
-            INNER JOIN Loan l
-                ON r.loan_id = l.loan_id
-            WHERE p.penalty_id = ?
-            AND l.user_id = ?
-            FOR UPDATE
-        ");
-
-        $stmt->execute([$penaltyId, $userId]);
-        $penalty = $stmt->fetch();
-
-        if (!$penalty) {
-            throw new Exception('Penalty record not found.');
-        }
-
-        if ($penalty['penalty_status'] === 'Paid') {
-            throw new Exception('This penalty has already been paid.');
-        }
-
-        // Demo payment: update the payment record.
-        $updateStmt = $pdo->prepare("
-            UPDATE Penalty
-            SET
-                penalty_status = 'Paid',
-                payment_date = CURDATE()
-            WHERE penalty_id = ?
-            AND penalty_status = 'Unpaid'
-        ");
-
-        $updateStmt->execute([$penaltyId]);
-
-        if ($updateStmt->rowCount() !== 1) {
-            throw new Exception('Payment could not be completed. Please try again.');
-        }
-
-        $pdo->commit();
-
-        setSuccess(
-            'Demo payment successful! Your penalty has been marked as Paid.'
-        );
-
-    } catch (Throwable $e) {
-
-        if ($pdo->inTransaction()) {
-            $pdo->rollBack();
-        }
-
-        setError($e->getMessage());
-    }
-
+if (($_GET['payment'] ?? '') === 'cancelled') {
+    setError('Payment cancelled. You have not been charged.');
     redirect('payment_history.php');
 }
 
@@ -257,17 +191,15 @@ require_once 'includes/header.php';
                                 <?php if ($penalty['penalty_status'] === 'Unpaid'): ?>
 
                                     <form method="POST"
-                                          action="payment_history.php"
-                                          onsubmit="return confirm('Confirm demo payment of <?= e(formatCurrency($penalty['penalty_amount'])) ?>?');">
+                                          action="stripe_checkout.php">
 
                                         <input type="hidden"
                                                name="penalty_id"
                                                value="<?= e($penalty['penalty_id']) ?>">
 
                                         <button type="submit"
-                                                name="pay_penalty"
                                                 class="btn btn-success">
-                                            Pay Now
+                                            Pay with Card
                                         </button>
 
                                     </form>
