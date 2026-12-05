@@ -66,7 +66,10 @@ function validatePassword() {
 
 
 /* =====================================
-   AUTO HIDE ALERT
+   ALERTS
+   - Success messages fade out after 5 seconds.
+   - Error messages stay until closed, so users don't miss them.
+   - Every alert gets a close (x) button.
 ===================================== */
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -75,16 +78,62 @@ document.addEventListener("DOMContentLoaded", function () {
 
     alerts.forEach(function (alert) {
 
-        setTimeout(function () {
+        const closeButton = document.createElement("button");
+        closeButton.type = "button";
+        closeButton.className = "alert-close";
+        closeButton.setAttribute("aria-label", "Close message");
+        closeButton.innerHTML = "&times;";
+        closeButton.addEventListener("click", function () {
+            alert.remove();
+        });
+        alert.appendChild(closeButton);
 
-            alert.style.opacity = "0";
+        if (alert.classList.contains("alert-success")) {
 
             setTimeout(function () {
-                alert.remove();
-            }, 500);
 
-        }, 4000);
+                alert.style.opacity = "0";
+
+                setTimeout(function () {
+                    alert.remove();
+                }, 400);
+
+            }, 5000);
+        }
 
     });
 
 });
+
+
+/* =====================================
+   MOBILE MENU
+===================================== */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const toggle = document.querySelector(".nav-toggle");
+    const nav = document.getElementById("main-nav");
+
+    if (!toggle || !nav) {
+        return;
+    }
+
+    toggle.addEventListener("click", function () {
+
+        const isOpen = nav.classList.toggle("open");
+
+        toggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        toggle.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
+    });
+
+});
+
+
+/* =====================================
+   PRINT RECEIPT
+===================================== */
+
+function printReceipt() {
+    window.print();
+}

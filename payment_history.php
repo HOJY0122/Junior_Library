@@ -1,6 +1,7 @@
 <?php
 require_once 'config/database.php';
 require_once 'includes/functions.php';
+require_once 'includes/icons.php';
 
 requireLogin();
 
@@ -201,16 +202,17 @@ require_once 'includes/header.php';
 
                                         <button type="submit"
                                                 class="btn btn-success">
-                                            Pay with Card
+                                            <?= icon('card') ?> Pay with Card
                                         </button>
 
                                     </form>
 
                                 <?php else: ?>
 
-                                    <span class="status-badge status-available">
-                                        Completed
-                                    </span>
+                                    <a href="receipt.php?id=<?= e(urlencode($penalty['penalty_id'])) ?>"
+                                       class="btn btn-outline btn-sm">
+                                        <?= icon('receipt') ?> Receipt
+                                    </a>
 
                                 <?php endif; ?>
 
