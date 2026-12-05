@@ -887,6 +887,35 @@ table td .btn {
     margin: 2px;
 }
 
+/* Dropdowns inside tables: never shrink so the text is always readable */
+table td select {
+    min-width: 150px;
+    flex-shrink: 0;
+    padding-right: 30px;
+    cursor: pointer;
+}
+
+table td .form-group {
+    margin: 0;
+    flex-shrink: 0;
+}
+
+table td .form-group select {
+    width: 100%;
+}
+
+/* Action cell with a dropdown + button (e.g. Return Review):
+   dropdown on top, button underneath, both the same width */
+table td form:has(> .form-group select) {
+    flex-direction: column;
+    align-items: stretch;
+    min-width: 170px;
+}
+
+table td form:has(> .form-group select) .btn {
+    width: 100%;
+}
+
 table td select,
 table td input[type="text"],
 table td textarea {
