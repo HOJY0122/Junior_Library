@@ -1,0 +1,3 @@
+[2026-12-01 17:36:53] Admin ID: 1000000 | Affected User ID: 2506197 | Action: UPDATE_STATUS | Details: Account status changed from BlackListed to Active.
+[2026-12-01 17:37:14] Admin ID: 1000000 | Affected User ID: 2506197 | Action: UPDATE_ROLE | Details: User role changed from Student to Staff.
+[2026-12-01 17:37:25] Admin ID: 1000000 | Affected User ID: 2506197 | Action: UPDATE_ROLE | Details: User role changed from Staff to Student.

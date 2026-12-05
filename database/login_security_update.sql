@@ -1,0 +1,3 @@
+-- Login_Attempt table is no longer required.
+-- Login security is now handled using PHP Session.
+-- Do not create this table.

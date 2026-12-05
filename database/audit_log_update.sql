@@ -1,0 +1,3 @@
+-- Audit_Log table is no longer required.
+-- Administrator activities are now recorded in logs/audit.log.
+-- Do not create this table.
